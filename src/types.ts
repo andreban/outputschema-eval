@@ -109,9 +109,19 @@ export interface CaseRunResult {
   error?: string;
 }
 
+export type Provider = "gemini" | "claude";
+
+/**
+ * How the outputSchema reaches the model: `native` (provider-level field, e.g. Gemini's
+ * `responseJsonSchema`), `description` (appended to the tool description) or `none`.
+ */
+export type OutputSchemaMode = "native" | "description" | "none";
+
 export interface SuiteEvalSummary {
   schemaFile: string;
   hasOutputSchema: boolean;
+  provider?: Provider;
+  outputSchemaMode?: OutputSchemaMode;
   model: string;
   runs: number;
   totalCases: number;

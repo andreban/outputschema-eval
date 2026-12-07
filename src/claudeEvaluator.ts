@@ -140,10 +140,10 @@ export class ClaudeOutputSchemaEvaluator {
         },
       });
 
-      // One step per assistant API message; tool calls are paired in order with the
-      // handler records.
+      // One step per assistant API message. A tool handler runs only after its assistant
+      // message has been yielded, so results are filled in once the stream has ended.
       const stepsByMessageId = new Map<string, TrajectoryStepRecord>();
-      let consumed = 0;
+      const stepCalls: ToolCall[] = [];
       let fatal: string | undefined;
       for await (const msg of stream) {
         if (msg.type === "assistant") {
@@ -158,12 +158,12 @@ export class ClaudeOutputSchemaEvaluator {
             if (block.type === "text" && block.text) {
               step.text = (step.text ?? "") + block.text;
             } else if (block.type === "tool_use" && block.name.startsWith(MCP_PREFIX)) {
-              step.toolCalls.push(
-                executedCalls[consumed++] ?? {
-                  functionName: block.name.slice(MCP_PREFIX.length),
-                  args: (block.input as Record<string, unknown>) ?? {},
-                },
-              );
+              const call: ToolCall = {
+                functionName: block.name.slice(MCP_PREFIX.length),
+                args: (block.input as Record<string, unknown>) ?? {},
+              };
+              step.toolCalls.push(call);
+              stepCalls.push(call);
             }
           }
         } else if (msg.type === "result" && msg.subtype !== "success") {
@@ -174,6 +174,15 @@ export class ClaudeOutputSchemaEvaluator {
         }
       }
       if (fatal) throw new Error(fatal);
+      // Pair each tool_use with the first unpaired handler record of the same name and arguments
+      // (parallel tool calls may run in any order).
+      const unpaired = [...executedCalls];
+      for (const call of stepCalls) {
+        const at = unpaired.findIndex(
+          (e) => e.functionName === call.functionName && stableJson(e.args) === stableJson(call.args),
+        );
+        if (at >= 0) call.result = unpaired.splice(at, 1)[0].result;
+      }
 
       const trajectoryResults = evaluateExecutionTrajectory(testCase.expectedCall, executedCalls);
       const stepsTotal = trajectoryResults.length;
@@ -230,4 +239,13 @@ export class ClaudeOutputSchemaEvaluator {
     summary.outputSchemaMode = hasOutputSchema ? "description" : "none";
     return summary;
   }
+}
+
+/** JSON with object keys sorted, so the same arguments compare equal whatever their key order. */
+function stableJson(value: unknown): string {
+  return JSON.stringify(value, (_key, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)))
+      : v,
+  );
 }

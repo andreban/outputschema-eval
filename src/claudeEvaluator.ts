@@ -174,15 +174,7 @@ export class ClaudeOutputSchemaEvaluator {
         }
       }
       if (fatal) throw new Error(fatal);
-      // Pair each tool_use with the first unpaired handler record of the same name and arguments
-      // (parallel tool calls may run in any order).
-      const unpaired = [...executedCalls];
-      for (const call of stepCalls) {
-        const at = unpaired.findIndex(
-          (e) => e.functionName === call.functionName && stableJson(e.args) === stableJson(call.args),
-        );
-        if (at >= 0) call.result = unpaired.splice(at, 1)[0].result;
-      }
+      attachToolResults(stepCalls, executedCalls);
 
       const trajectoryResults = evaluateExecutionTrajectory(testCase.expectedCall, executedCalls);
       const stepsTotal = trajectoryResults.length;
@@ -238,6 +230,21 @@ export class ClaudeOutputSchemaEvaluator {
     summary.provider = "claude";
     summary.outputSchemaMode = hasOutputSchema ? "description" : "none";
     return summary;
+  }
+}
+
+/**
+ * Fills in `result` on the tool calls of the step records from the handler records. Each call takes
+ * the first unpaired handler record with the same name and arguments, since parallel tool calls may
+ * run in any order; a call with no handler record keeps no result.
+ */
+export function attachToolResults(stepCalls: ToolCall[], executedCalls: ToolCall[]): void {
+  const unpaired = [...executedCalls];
+  for (const call of stepCalls) {
+    const at = unpaired.findIndex(
+      (e) => e.functionName === call.functionName && stableJson(e.args) === stableJson(call.args),
+    );
+    if (at >= 0) call.result = unpaired.splice(at, 1)[0].result;
   }
 }
 

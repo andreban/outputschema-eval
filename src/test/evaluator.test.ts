@@ -13,11 +13,13 @@ import {
   mapSchemaFileToTools,
 } from "../evaluator.js";
 import {
+  attachToolResults,
   buildClaudePrompt,
   describeToolWithOutputSchema,
   inputSchemaToZodShape,
 } from "../claudeEvaluator.js";
 import { wilsonInterval } from "../stats.js";
+import type { ToolCall } from "../types.js";
 import { matchesArgument } from "../matcher.js";
 import { MockResolver } from "../mockResolver.js";
 import { evaluateExecutionTrajectory } from "../trajectory.js";
@@ -273,6 +275,35 @@ describe("Claude provider helpers", () => {
     assert.ok(p.includes('Assistant called tool search_catalog with arguments {"q":"x"}'));
     assert.ok(p.includes('Tool search_catalog returned {"n":1}'));
     assert.ok(p.trimEnd().endsWith("respond to the last user message."));
+  });
+});
+
+describe("Claude step records", () => {
+  it("pairs results by name and arguments, whatever the execution order", () => {
+    const steps: ToolCall[] = [
+      { functionName: "get_product", args: { id: "a", fields: ["price"] } },
+      { functionName: "get_product", args: { id: "b" } },
+      { functionName: "add_to_cart", args: { id: "a" } },
+    ];
+    attachToolResults(steps, [
+      { functionName: "get_product", args: { id: "b" }, result: { name: "B" } },
+      { functionName: "get_product", args: { fields: ["price"], id: "a" }, result: { name: "A" } },
+    ]);
+    assert.deepEqual(steps[0].result, { name: "A" });
+    assert.deepEqual(steps[1].result, { name: "B" });
+    assert.equal("result" in steps[2], false);
+  });
+
+  it("uses each handler record once for repeated identical calls", () => {
+    const steps: ToolCall[] = [
+      { functionName: "next_page", args: {} },
+      { functionName: "next_page", args: {} },
+    ];
+    attachToolResults(steps, [
+      { functionName: "next_page", args: {}, result: 1 },
+      { functionName: "next_page", args: {}, result: 2 },
+    ]);
+    assert.deepEqual(steps.map((s) => s.result), [1, 2]);
   });
 });
 

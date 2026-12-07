@@ -7,7 +7,7 @@ import dotenv from "dotenv";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { GeminiOutputSchemaEvaluator } from "./evaluator.js";
+import { createEvaluator, parseProvider } from "./providers.js";
 import { EvalCase, SuiteEvalSummary, ToolsSchemaFile } from "./types.js";
 
 dotenv.config();
@@ -25,13 +25,23 @@ export function resolveApiKey(): string {
   return key;
 }
 
+export function outputSchemaLabel(summary: SuiteEvalSummary): string {
+  const mode = summary.outputSchemaMode ?? (summary.hasOutputSchema ? "native" : "none");
+  switch (mode) {
+    case "native":
+      return "WITH outputSchema (native, responseJsonSchema)";
+    case "description":
+      return "WITH outputSchema (appended to tool description, NOT native)";
+    default:
+      return "WITHOUT outputSchema";
+  }
+}
+
 export function printSummaryTable(summary: SuiteEvalSummary): void {
-  const modeLabel = summary.hasOutputSchema
-    ? "WITH outputSchema (responseJsonSchema)"
-    : "WITHOUT outputSchema";
+  const modeLabel = outputSchemaLabel(summary);
   console.log(`\n========================================================================`);
   console.log(`  Suite: ${summary.schemaFile} [${modeLabel}]`);
-  console.log(`  Model: ${summary.model} | Runs: ${summary.runs}`);
+  console.log(`  Provider: ${summary.provider ?? "gemini"} | Model: ${summary.model} | Runs: ${summary.runs}`);
   console.log(`========================================================================\n`);
 
   for (const r of summary.results) {
@@ -75,14 +85,15 @@ async function main(): Promise<void> {
     options: {
       tools: { type: "string", short: "t", default: "schemas/schema-with-output.json" },
       evals: { type: "string", short: "e", default: "evals/evals.json" },
-      model: { type: "string", short: "m", default: "gemini-3-flash-preview" },
+      provider: { type: "string", short: "p", default: "gemini" },
+      model: { type: "string", short: "m" },
       runs: { type: "string", short: "r", default: "1" },
       maxSteps: { type: "string", default: "6" },
       outputDir: { type: "string", short: "o", default: ".evals" },
     },
   });
 
-  const apiKey = resolveApiKey();
+  const provider = parseProvider(values.provider);
   const toolsPath = resolve(process.cwd(), values.tools!);
   const evalsPath = resolve(process.cwd(), values.evals!);
   const runs = Number.parseInt(values.runs!, 10) || 1;
@@ -91,12 +102,11 @@ async function main(): Promise<void> {
   const schemaFile: ToolsSchemaFile = JSON.parse(await readFile(toolsPath, "utf-8"));
   const evalCases: EvalCase[] = JSON.parse(await readFile(evalsPath, "utf-8"));
 
-  const evaluator = new GeminiOutputSchemaEvaluator({
-    apiKey,
-    model: values.model!,
-    runs,
-    maxSteps,
-  });
+  const { evaluator } = createEvaluator(
+    provider,
+    { model: values.model, runs, maxSteps },
+    resolveApiKey,
+  );
 
   const summary = await evaluator.runSuite(
     values.tools!,

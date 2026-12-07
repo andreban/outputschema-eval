@@ -94,3 +94,20 @@ This project uses the exact `schema.json` and `evals.json` formats from `webmcp-
    npm run eval:without-output
    npm run eval:with-output
    ```
+
+### Running with Claude (Claude Code subscription, no API key)
+
+`--provider claude` runs the same evals with Claude through the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) (`@anthropic-ai/claude-agent-sdk`). It uses the authentication of the locally installed Claude Code, so you only need to be logged in (`claude` once, then `/login`) with a Claude subscription. No `ANTHROPIC_API_KEY` is read (it is removed from the environment of the spawned process) and no Gemini key is needed.
+
+```bash
+npm run build
+node dist/compare.js --provider claude -m claude-haiku-4-5 -r 3
+# a single toolset:
+node dist/cli.js --provider claude -t schemas/schema-with-output.json -r 3
+```
+
+- `--provider gemini|claude` (default `gemini`), `-m` model (defaults: `gemini-3-flash-preview`, `claude-haiku-4-5`), `-r` runs per case.
+- Each schema tool is exposed as a tool of an in-process MCP server that only records the call and returns the case's `mockOutput`. All built-in Claude Code tools (Bash, Read, ...) are disabled and user/project settings (`CLAUDE.md`, etc.) are not loaded.
+- Pre-seeded history in multi-turn cases (earlier tool calls and results) is replayed as a text transcript in the prompt, because the SDK takes a single prompt.
+- **`outputSchema` is not native for Claude.** Claude Code does not pass an MCP tool's `outputSchema` to the model (tested with a stdio MCP server declaring one: the model sees no output schema), and the SDK's in-process `tool()` helper cannot declare one. The "with output" mode therefore appends the schema as JSON to the tool description. Reports state the delivery mode (`native` for Gemini's `responseJsonSchema`, `description` for Claude), so results are not directly comparable with the native Gemini ones above.
+- The Markdown comparison report of `compare` shows Wilson 95% confidence intervals next to the case and step pass rates (overall and per category); the JSON files and the single-toolset `cli` output keep the plain rates. Repeated runs of one case are not independent, so read the intervals as indicative.

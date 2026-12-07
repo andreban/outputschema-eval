@@ -294,7 +294,16 @@ export class GeminiOutputSchemaEvaluator {
       }
     }
 
-    return summarizeSuiteResults(schemaFilePath, hasOutputSchema, this.model, runs, results);
+    const summary = summarizeSuiteResults(
+      schemaFilePath,
+      hasOutputSchema,
+      this.model,
+      runs,
+      results,
+    );
+    summary.provider = "gemini";
+    summary.outputSchemaMode = hasOutputSchema ? "native" : "none";
+    return summary;
   }
 }
 

@@ -12,6 +12,12 @@ import {
   mapEvalMessagesToGeminiContents,
   mapSchemaFileToTools,
 } from "../evaluator.js";
+import {
+  buildClaudePrompt,
+  describeToolWithOutputSchema,
+  inputSchemaToZodShape,
+} from "../claudeEvaluator.js";
+import { wilsonInterval } from "../stats.js";
 import { matchesArgument } from "../matcher.js";
 import { MockResolver } from "../mockResolver.js";
 import { evaluateExecutionTrajectory } from "../trajectory.js";
@@ -230,5 +236,52 @@ describe("Evaluation Suite & Trajectory Matcher", () => {
     ]);
     assert.equal(trajectory.length, 2);
     assert.ok(trajectory.every((t) => t.outcome === "pass"));
+  });
+});
+
+describe("Claude provider helpers", () => {
+  it("appends the outputSchema to the tool description only when present", () => {
+    const base = { functionName: "t", description: "Does X.", parameters: {} };
+    assert.equal(describeToolWithOutputSchema(base), "Does X.");
+    const withOut = describeToolWithOutputSchema({
+      ...base,
+      outputSchema: { type: "object", properties: { a: { type: "string" } } },
+    });
+    assert.ok(withOut.startsWith("Does X."));
+    assert.ok(withOut.includes('"a":{"type":"string"}'));
+  });
+
+  it("converts every tool inputSchema in both schema files to a zod shape", async () => {
+    for (const f of ["schema-with-output.json", "schema-without-output.json"]) {
+      const file: ToolsSchemaFile = JSON.parse(
+        await readFile(resolve(process.cwd(), "schemas", f), "utf-8"),
+      );
+      for (const t of mapSchemaFileToTools(file)) {
+        assert.doesNotThrow(() => inputSchemaToZodShape(t.parameters), `${f}: ${t.functionName}`);
+      }
+    }
+  });
+
+  it("builds a plain prompt for one message and a transcript for seeded history", () => {
+    assert.equal(buildClaudePrompt([{ role: "user", type: "message", content: "hi" }]), "hi");
+    const p = buildClaudePrompt([
+      { role: "user", type: "message", content: "search" },
+      { role: "assistant", type: "functioncall", name: "search_catalog", arguments: { q: "x" } },
+      { role: "user", type: "functionresponse", name: "search_catalog", response: { n: 1 } },
+      { role: "user", type: "message", content: "next" },
+    ]);
+    assert.ok(p.includes('Assistant called tool search_catalog with arguments {"q":"x"}'));
+    assert.ok(p.includes('Tool search_catalog returned {"n":1}'));
+    assert.ok(p.trimEnd().endsWith("respond to the last user message."));
+  });
+});
+
+describe("Wilson interval", () => {
+  it("matches known values and handles edges", () => {
+    assert.deepEqual(wilsonInterval(0, 0), [0, 0]);
+    const [lo, hi] = wilsonInterval(16, 18);
+    assert.ok(Math.abs(lo - 67.2) < 0.2 && Math.abs(hi - 96.9) < 0.2, `${lo}-${hi}`);
+    assert.equal(wilsonInterval(10, 10)[1], 100);
+    assert.equal(wilsonInterval(0, 10)[0], 0);
   });
 });

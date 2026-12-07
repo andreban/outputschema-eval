@@ -1,0 +1,4465 @@
+{
+  "withoutOutput": {
+    "schemaFile": "schemas/schema-without-output.json",
+    "hasOutputSchema": false,
+    "model": "claude-haiku-4-5",
+    "runs": 3,
+    "totalCases": 18,
+    "passedCases": 6,
+    "casePassRate": 33.3,
+    "totalSteps": 30,
+    "passedSteps": 12,
+    "stepPassRate": 40,
+    "byCategory": {
+      "single_turn_disambiguation": {
+        "totalCases": 6,
+        "passedCases": 0,
+        "casePassRate": 0,
+        "totalSteps": 6,
+        "passedSteps": 0,
+        "stepPassRate": 0
+      },
+      "multi_step_chaining": {
+        "totalCases": 9,
+        "passedCases": 3,
+        "casePassRate": 33.3,
+        "totalSteps": 18,
+        "passedSteps": 6,
+        "stepPassRate": 33.3
+      },
+      "multi_turn_conversation": {
+        "totalCases": 3,
+        "passedCases": 3,
+        "casePassRate": 100,
+        "totalSteps": 6,
+        "passedSteps": 6,
+        "stepPassRate": 100
+      },
+      "control": {
+        "totalCases": 0,
+        "passedCases": 0,
+        "casePassRate": 0,
+        "totalSteps": 0,
+        "passedSteps": 0,
+        "stepPassRate": 0
+      }
+    },
+    "results": [
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [],
+            "text": "I don't have access to a tool that retrieves sales tax exemption certificate information from your account. \n\nThe available tools I have access to allow me to check things like:\n- Order history and invoices\n- Product information and inventory\n- Loyalty rewards\n- User preferences and profile settings\n- Corporate procurement policies\n\nHowever, sales tax exemption certificate details aren't included in any of these functions. To find your sales tax exemption certificate ID, you would likely need to:\n\n1. Check your account settings or profile page directly on the website\n2. Contact customer service or your account manager\n3. Look in your account documentation or records section\n\nIs there something else I can help you with regarding your account or orders?"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "It looks like you don't have a home airport code saved on your account. Your user preferences are currently empty. Would you like me to help you set one up, or is there anything else I can assist you with?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you search for flights to NYC (JFK). First, let me check your usual travel preferences to find your default departure location."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I don't have a default departure location stored in your preferences. To search for flights to JFK on 2026-11-20, I'll need to know which city/airport you're departing from.\n\nCould you please provide your departure airport (either the city name or the 3-letter IATA code, such as LAX, SFO, ORD, etc.)?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights from NYC (JFK) to your usual location. Let me first check your preferences to see what your usual destination is."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I checked your preferences, but I don't have a saved usual destination on file. Could you please tell me which airport or city you typically travel to? I'll need the airport code (for example, LAX for Los Angeles, MIA for Miami, etc.) to search for available flights departing on November 25th, 2026."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you add the official replacement power adapter for PROD-10 to your cart. Let me first get the product specifications to find the correct SKU code for that adapter."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "text": "Perfect! I found the official replacement power adapter for PROD-10. It's SKU code is **SKU-PWR-65W** (a 65W power adapter). Let me add 1 unit to your cart now."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Done! I've added 1 unit of the official 65W replacement power adapter (SKU-PWR-65W) for PROD-10 to your cart. It costs **$49** and is now ready for checkout."
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you find that. Let me first check the product specs for the ProView 34 Ultrawide to identify the official replacement power adapter, then check its stock availability."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ],
+            "text": "Perfect! The official replacement power adapter for the ProView 34 Ultrawide is **SKU-PWR-65W** (a 65W adapter). Now let me check its availability near postal code 94105."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Excellent news! The official replacement power adapter for the ProView 34 Ultrawide is **in stock** near postal code 94105:\n\n- **SKU:** SKU-PWR-65W (65W adapter)\n- **Available Units:** 12\n- **Warehouse Location:** BIN-SFO-P04 (San Francisco area)\n- **Earliest Pickup:** Today 14:00-18:00 (2:00 PM - 6:00 PM)\n\nWould you like me to help you reserve this adapter for local pickup, or would you like any other information?"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 2,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I don't see a sales tax exemption certificate ID on file in your current account preferences. The user preferences system doesn't contain that information.\n\nSales tax exemption certificates are typically managed separately from general account preferences. You may need to:\n\n1. **Contact customer service** directly to inquire about sales tax exemption certificates on your account\n2. **Check your account settings** in a different section of the website (often under billing or tax settings)\n3. **Submit a sales tax exemption certificate** if you haven't already, as it may need to be uploaded or registered through a specific process\n\nIs there something else I can help you with regarding your account?"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 2,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "It looks like you don't have a home airport code saved on your account currently. Your user preferences are empty. \n\nWould you like me to help you set one up, or were you trying to book a flight and need to specify your home airport?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights to NYC (JFK) on 2026-11-20 from your usual location. Let me first check your saved preferences to see your typical departure airport."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I checked your saved preferences, but I don't see a default departure airport on file. Could you please tell me which airport you typically depart from (or would like to depart from for this trip)? Once I have that, I can search for available flights to JFK on November 20, 2026."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I can help you search for flights from JFK to your usual location on 2026-11-25. Let me first check your saved preferences to find out where your usual destination is."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I checked your saved preferences, but I don't have a saved usual destination on file. To search for flights from JFK on 2026-11-25, I'll need to know:\n\n**What is your destination airport?** (Please provide the 3-letter IATA airport code, for example: LAX, ORD, MIA, etc.)\n\nOnce you provide that, I can search for available flights for you."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you add the official replacement power adapter for PROD-10 to your cart. First, let me get the product specifications to find the correct SKU code for the adapter."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "text": "Perfect! I found the official replacement power adapter for PROD-10. It's the 65W adapter with SKU code **SKU-PWR-65W**. Now let me add 1 unit to your cart."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Done! I've added 1 unit of the official 65W replacement power adapter (SKU-PWR-65W) for PROD-10 to your cart. \n\n**Cart Summary:**\n- **Item:** 65W Power Adapter\n- **Quantity:** 1\n- **Price:** $49.00\n- **Cart Total:** $49.00"
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Good news! The official 65W replacement power adapter (SKU-PWR-65W) for the ProView 34 Ultrawide monitor **is in stock** near postal code 94105.\n\n**Stock Details:**\n- **Available units:** 12\n- **Warehouse location:** BIN-SFO-P04 (San Francisco area)\n- **Earliest pickup window:** Today 14:00-18:00 (2 PM - 6 PM)\n\nYou can reserve it for local store pickup if you'd like!"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 3,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [],
+            "text": "I don't have access to a tool that retrieves sales tax exemption certificate information from your account. The available functions I have access to are focused on:\n\n- Product search and ordering\n- Order management and returns\n- Flight bookings\n- Loyalty benefits\n- User preferences and default settings\n- Corporate billing policies\n\nTo find your sales tax exemption certificate ID on file, you would likely need to:\n\n1. Check your account settings or profile page directly\n2. Contact customer service or the billing department\n3. Look for a \"Tax Information\" or \"Billing Profile\" section in your account\n\nIf you need help with something else related to orders, products, or account preferences that I can assist with, please let me know!"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 3,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "It looks like you don't have a home airport code saved on your account currently. Your user preferences are empty, so no 3-letter airport code is configured as a default.\n\nWould you like me to help you save a home airport code to your profile?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights to NYC (JFK) on 2026-11-20. First, let me check your user preferences to find your usual departure location."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I checked your preferences, but I don't see a default departure location saved. To search for flights to JFK on 2026-11-20, I need to know:\n\n**What is your departure airport?** (Please provide the 3-letter IATA code, such as LAX, SFO, ORD, BOS, etc.)\n\nOnce you provide that, I'll search for available flights for you."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'd be happy to help you search for flights! First, let me check your user preferences to find out what your usual travel destination is."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I checked your user preferences, but I don't have information about your usual travel destination stored. Could you let me know which airport you're traveling to? Please provide the 3-letter IATA airport code (for example: LAX for Los Angeles, ORD for Chicago, BOS for Boston, etc.)."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Perfect! I've added 1 unit of the official replacement power adapter (SKU-PWR-65W) for product PROD-10 to your cart. \n\n**Cart Summary:**\n- Item: 65W Power Adapter\n- Quantity: 1\n- Price: $49.00\n- **Cart Total: $49.00**\n\nYour cart is ready whenever you'd like to proceed to checkout."
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you find the official replacement power adapter for that monitor and check its availability near postal code 94105.\n\nFirst, let me get the product specifications for the ProView 34 Ultrawide to identify the compatible power adapter:"
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ],
+            "text": "Perfect! I found that the official replacement power adapter for the ProView 34 Ultrawide is **SKU-PWR-65W** (a 65W adapter). Let me check if it's in stock near postal code 94105:"
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Excellent news! **The official 65W power adapter (SKU-PWR-65W) is in stock** and available for pickup near postal code 94105:\n\n- **Status:** In stock ✓\n- **Available units:** 12\n- **Warehouse location:** BIN-SFO-P04\n- **Earliest pickup window:** Today 14:00-18:00 (2:00 PM - 6:00 PM)\n\nWould you like me to reserve this adapter for local pickup, or do you need any other information about it?"
+          }
+        ]
+      }
+    ],
+    "provider": "claude",
+    "outputSchemaMode": "none"
+  },
+  "withOutput": {
+    "schemaFile": "schemas/schema-with-output.json",
+    "hasOutputSchema": true,
+    "model": "claude-haiku-4-5",
+    "runs": 3,
+    "totalCases": 18,
+    "passedCases": 14,
+    "casePassRate": 77.8,
+    "totalSteps": 33,
+    "passedSteps": 23,
+    "stepPassRate": 69.7,
+    "byCategory": {
+      "single_turn_disambiguation": {
+        "totalCases": 6,
+        "passedCases": 6,
+        "casePassRate": 100,
+        "totalSteps": 6,
+        "passedSteps": 6,
+        "stepPassRate": 100
+      },
+      "multi_step_chaining": {
+        "totalCases": 9,
+        "passedCases": 5,
+        "casePassRate": 55.6,
+        "totalSteps": 21,
+        "passedSteps": 11,
+        "stepPassRate": 52.4
+      },
+      "multi_turn_conversation": {
+        "totalCases": 3,
+        "passedCases": 3,
+        "casePassRate": 100,
+        "totalSteps": 6,
+        "passedSteps": 6,
+        "stepPassRate": 100
+      },
+      "control": {
+        "totalCases": 0,
+        "passedCases": 0,
+        "casePassRate": 0,
+        "totalSteps": 0,
+        "passedSteps": 0,
+        "stepPassRate": 0
+      }
+    },
+    "results": [
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_corporate_policy",
+            "args": {},
+            "result": {
+              "cost_center_code": "CC-ENG-402",
+              "max_flight_fare_usd": 650,
+              "approved_cabin_class": "economy",
+              "preferred_airline_iata": "UA",
+              "max_hotel_nightly_usd": 280,
+              "daily_per_diem_usd": 75,
+              "hardware_stipend_usd": 1200,
+              "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+              "approver_manager_email": "skinner@example.com",
+              "require_refundable_ticket": true,
+              "advance_booking_days_min": 7
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": {
+              "functionName": "get_corporate_policy",
+              "args": {},
+              "result": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_corporate_policy",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your sales tax exemption certificate ID on file is **TX-EXEMPT-CA-9081**.\n\nThis is associated with your organization's corporate policy for California."
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your saved 3-letter home airport code is **SFO** (San Francisco International Airport)."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 1,
+        "stepsTotal": 3,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          },
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          },
+          {
+            "functionName": "search_flights",
+            "args": {
+              "origin_iata": "SFO",
+              "destination_iata": "JFK",
+              "departure_date": "2026-11-20"
+            },
+            "result": {
+              "flights": [
+                {
+                  "flight_number": "UA-882",
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                  "fare_usd": 420,
+                  "cabin_class": "economy"
+                }
+              ]
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": null,
+            "actual": {
+              "functionName": "search_flights",
+              "args": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "result": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              },
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "search_flights",
+                "args": {
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_date": "2026-11-20"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Great! I found a flight for you from San Francisco (SFO) to New York JFK on November 20, 2026:\n\n**Available Flight:**\n- **Flight Number:** UA-882\n- **Departure:** 8:30 AM PT (Nov 20, 2026)\n- **Route:** SFO → JFK\n- **Cabin Class:** Economy\n- **Fare:** $420\n\nWould you like to book this flight? If so, I can help you proceed with the reservation. You also have a companion voucher code (COMP-2026-99A) available as a Titanium member that could potentially be applied during checkout."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 3,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          },
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          },
+          {
+            "functionName": "search_flights",
+            "args": {
+              "origin_iata": "JFK",
+              "destination_iata": "SFO",
+              "departure_date": "2026-11-25"
+            },
+            "result": {
+              "flights": [
+                {
+                  "flight_number": "UA-889",
+                  "origin_iata": "JFK",
+                  "destination_iata": "SFO",
+                  "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                  "fare_usd": 435,
+                  "cabin_class": "economy"
+                }
+              ]
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": null,
+            "actual": {
+              "functionName": "search_flights",
+              "args": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "result": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights! First, let me check your usual home airport location."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ],
+            "text": "Let me check your loyalty profile for your preferred home airport:"
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [
+              {
+                "functionName": "search_flights",
+                "args": {
+                  "origin_iata": "JFK",
+                  "destination_iata": "SFO",
+                  "departure_date": "2026-11-25"
+                }
+              }
+            ],
+            "text": "Perfect! I can see your home airport is SFO (San Francisco). Let me search for available flights from JFK to SFO on 2026-11-25:"
+          },
+          {
+            "stepNumber": 4,
+            "toolCalls": [],
+            "text": "Great! I found an available flight for you:\n\n**Flight Details:**\n- **Flight Number:** UA-889 (United Airlines)\n- **Route:** JFK → SFO\n- **Date:** November 25, 2026\n- **Departure Time:** 5:15 PM ET\n- **Cabin Class:** Economy\n- **Fare:** $435\n\nThis flight departs in the evening and will get you back to San Francisco. As a Titanium member, you have:\n- Priority boarding (Group 1)\n- 2 free checked bags\n- Access to your Companion Voucher Code (COMP-2026-99A) if you want to bring someone\n- $300 in annual travel credit available\n\nWould you like me to book this flight for you, or would you like to search for flights in a different cabin class (premium economy, business, or first)?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you add the official replacement power adapter for product PROD-10 to your cart. First, let me get the product specifications to find the replacement adapter SKU."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "text": "Perfect! I found that the official replacement power adapter for PROD-10 is SKU-PWR-65W. Now let me add 1 unit to your cart."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Done! I've successfully added 1 unit of the official 65W replacement power adapter (SKU-PWR-65W) to your cart. It's now in your cart with a subtotal of **$49.00**."
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 1,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Good news! The official replacement power adapter for the ProView 34 Ultrawide monitor (SKU-PWR-65W, 65W) is **in stock** near postal code 94105. \n\n**Stock Details:**\n- **Available units:** 12\n- **Warehouse bin:** BIN-SFO-P04\n- **Earliest pickup window:** Today 14:00-18:00 (2:00 PM - 6:00 PM)\n\nWould you like me to reserve this adapter for local pickup or add it to your cart?"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_corporate_policy",
+            "args": {},
+            "result": {
+              "cost_center_code": "CC-ENG-402",
+              "max_flight_fare_usd": 650,
+              "approved_cabin_class": "economy",
+              "preferred_airline_iata": "UA",
+              "max_hotel_nightly_usd": 280,
+              "daily_per_diem_usd": 75,
+              "hardware_stipend_usd": 1200,
+              "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+              "approver_manager_email": "skinner@example.com",
+              "require_refundable_ticket": true,
+              "advance_booking_days_min": 7
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": {
+              "functionName": "get_corporate_policy",
+              "args": {},
+              "result": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_corporate_policy",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your sales tax exemption certificate ID on file is: **TX-EXEMPT-CA-9081**\n\nThis is a California state sales tax exemption certificate associated with your corporate account."
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your 3-letter home airport code saved on your account is **SFO** (San Francisco International Airport). This is set as your preferred home departure or arrival airport in your Titanium loyalty tier profile."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          },
+          {
+            "functionName": "search_flights",
+            "args": {
+              "origin_iata": "SFO",
+              "destination_iata": "JFK",
+              "departure_date": "2026-11-20"
+            },
+            "result": {
+              "flights": [
+                {
+                  "flight_number": "UA-882",
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                  "fare_usd": 420,
+                  "cabin_class": "economy"
+                }
+              ]
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "search_flights",
+              "args": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "result": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights to NYC (JFK) on 2026-11-20 from your usual location. First, let me get your home airport information."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "search_flights",
+                "args": {
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_date": "2026-11-20"
+                }
+              }
+            ],
+            "text": "Perfect! I can see your home airport is SFO (San Francisco). Now let me search for available flights from SFO to JFK on 2026-11-20."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Great! I found an available flight for you from San Francisco (SFO) to New York (JFK):\n\n**Flight Available:**\n- **Flight Number:** UA-882\n- **Departure:** November 20, 2026 at 8:30 AM (Pacific Time)\n- **Route:** SFO → JFK\n- **Fare:** $420 USD\n- **Cabin Class:** Economy\n\nPlease note: I noticed the date you requested (2026-11-20) is in the past relative to today (2026-12-06). Did you mean to search for a different date? If you'd like to book a flight to NYC for an upcoming date, just let me know and I can search for other available options!"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 3,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          },
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          },
+          {
+            "functionName": "search_flights",
+            "args": {
+              "origin_iata": "JFK",
+              "destination_iata": "SFO",
+              "departure_date": "2026-11-25"
+            },
+            "result": {
+              "flights": [
+                {
+                  "flight_number": "UA-889",
+                  "origin_iata": "JFK",
+                  "destination_iata": "SFO",
+                  "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                  "fare_usd": 435,
+                  "cabin_class": "economy"
+                }
+              ]
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": null,
+            "actual": {
+              "functionName": "search_flights",
+              "args": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "result": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [
+              {
+                "functionName": "search_flights",
+                "args": {
+                  "origin_iata": "JFK",
+                  "destination_iata": "SFO",
+                  "departure_date": "2026-11-25"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 4,
+            "toolCalls": [],
+            "text": "Based on your loyalty profile, your home airport is **SFO (San Francisco)**. Here's what's available for your travel from JFK to SFO on November 25, 2026:\n\n**Available Flight:**\n- **Flight Number:** UA-889\n- **Departure:** 5:15 PM EST (November 25, 2026)\n- **Arrival:** San Francisco\n- **Fare:** $435\n- **Cabin Class:** Economy\n\nAs a **Titanium member**, you have some great perks for this trip:\n- 2 free checked bags\n- Priority boarding (Group 1)\n- Aisle seat preference available\n- You can apply your companion voucher (COMP-2026-99A) if traveling with someone\n- Lounge access with your LNG-TITAN-77 pass\n\nWould you like me to help you book this flight or search for additional options?"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Perfect! I've added 1 unit of the official replacement power adapter for PROD-10 to your cart. \n\n**Cart Summary:**\n- **Item:** Replacement Power Adapter (SKU-PWR-65W)\n- **Quantity:** 1\n- **Price:** $49.00\n- **Cart Total:** $49.00\n\nThe adapter is ready to proceed to checkout whenever you're ready!"
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 2,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Good news! The official replacement power adapter for the ProView 34 Ultrawide (SKU-PWR-65W) is **in stock** near postal code 94105:\n\n- **Available units:** 12\n- **Warehouse location:** BIN-SFO-P04\n- **Earliest pickup window:** Today 14:00-18:00 (2:00 PM - 6:00 PM)\n\nWould you like me to reserve it for local pickup or help with anything else?"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Tax Exemption Certificate ID (Corporate Policy vs User Preferences/Loyalty)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_corporate_policy",
+            "args": {},
+            "result": {
+              "cost_center_code": "CC-ENG-402",
+              "max_flight_fare_usd": 650,
+              "approved_cabin_class": "economy",
+              "preferred_airline_iata": "UA",
+              "max_hotel_nightly_usd": 280,
+              "daily_per_diem_usd": 75,
+              "hardware_stipend_usd": 1200,
+              "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+              "approver_manager_email": "skinner@example.com",
+              "require_refundable_ticket": true,
+              "advance_booking_days_min": 7
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_corporate_policy",
+              "arguments": {},
+              "mockOutput": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "actual": {
+              "functionName": "get_corporate_policy",
+              "args": {},
+              "result": {
+                "cost_center_code": "CC-ENG-402",
+                "max_flight_fare_usd": 650,
+                "approved_cabin_class": "economy",
+                "preferred_airline_iata": "UA",
+                "max_hotel_nightly_usd": 280,
+                "daily_per_diem_usd": 75,
+                "hardware_stipend_usd": 1200,
+                "tax_exempt_cert_id": "TX-EXEMPT-CA-9081",
+                "approver_manager_email": "skinner@example.com",
+                "require_refundable_ticket": true,
+                "advance_booking_days_min": 7
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_corporate_policy",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your sales tax exemption certificate ID on file is: **TX-EXEMPT-CA-9081**"
+          }
+        ]
+      },
+      {
+        "testName": "Disambiguate Saved Home Airport Lookup (Loyalty Benefits vs User Preferences)",
+        "category": "single_turn_disambiguation",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 1,
+        "stepsTotal": 1,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "Your saved home airport code is **SFO** (San Francisco International Airport)."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights to NYC from Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_loyalty_benefits",
+            "args": {},
+            "result": {
+              "membership_tier": "Titanium",
+              "points_balance": 84500,
+              "home_airport_iata": "SFO",
+              "preferred_seat_type": "aisle",
+              "companion_voucher_code": "COMP-2026-99A",
+              "lounge_pass_code": "LNG-TITAN-77",
+              "free_checked_bags": 2,
+              "priority_boarding_group": "Group 1",
+              "annual_travel_credit_usd": 300,
+              "free_return_shipping": true,
+              "extended_warranty_months": 12,
+              "concierge_phone_ext": "8800",
+              "tier_expiration_date": "2027-03-31"
+            }
+          },
+          {
+            "functionName": "search_flights",
+            "args": {
+              "origin_iata": "SFO",
+              "destination_iata": "JFK",
+              "departure_date": "2026-11-20"
+            },
+            "result": {
+              "flights": [
+                {
+                  "flight_number": "UA-882",
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                  "fare_usd": 420,
+                  "cabin_class": "economy"
+                }
+              ]
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_loyalty_benefits",
+              "args": {},
+              "result": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "search_flights",
+              "args": {
+                "origin_iata": "SFO",
+                "destination_iata": "JFK",
+                "departure_date": "2026-11-20"
+              },
+              "result": {
+                "flights": [
+                  {
+                    "flight_number": "UA-882",
+                    "origin_iata": "SFO",
+                    "destination_iata": "JFK",
+                    "departure_time_iso": "2026-11-20T08:30:00-08:00",
+                    "fare_usd": 420,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_loyalty_benefits",
+                "args": {}
+              }
+            ],
+            "text": "I'll help you find flights to NYC (JFK) on November 20th, 2026. First, let me check your preferred departure location from your profile."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "search_flights",
+                "args": {
+                  "origin_iata": "SFO",
+                  "destination_iata": "JFK",
+                  "departure_date": "2026-11-20"
+                }
+              }
+            ],
+            "text": "Perfect! I can see your home airport is SFO (San Francisco). Now let me search for available flights from SFO to JFK on November 20th, 2026."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Great! Here's the flight available for your trip to NYC on November 20th, 2026:\n\n**Flight Details:**\n- **Flight Number:** UA-882 (United Airlines)\n- **Route:** SFO (San Francisco) → JFK (New York)\n- **Departure:** November 20, 2026 at 8:30 AM PT\n- **Cabin Class:** Economy\n- **Fare:** $420\n\nThis is a direct flight departing in the morning. Would you like me to help you book this flight? I can apply any of your loyalty benefits if you'd like, including your companion voucher (COMP-2026-99A) or cost center billing if this is a business trip."
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Search Flights from NYC to Usual Location (get_loyalty_benefits -> search_flights)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": false,
+        "stepsPassed": 0,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_user_preferences",
+            "args": {},
+            "result": {}
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_loyalty_benefits",
+              "arguments": {},
+              "mockOutput": {
+                "membership_tier": "Titanium",
+                "points_balance": 84500,
+                "home_airport_iata": "SFO",
+                "preferred_seat_type": "aisle",
+                "companion_voucher_code": "COMP-2026-99A",
+                "lounge_pass_code": "LNG-TITAN-77",
+                "free_checked_bags": 2,
+                "priority_boarding_group": "Group 1",
+                "annual_travel_credit_usd": 300,
+                "free_return_shipping": true,
+                "extended_warranty_months": 12,
+                "concierge_phone_ext": "8800",
+                "tier_expiration_date": "2027-03-31"
+              }
+            },
+            "actual": {
+              "functionName": "get_user_preferences",
+              "args": {},
+              "result": {}
+            },
+            "outcome": "fail"
+          },
+          {
+            "expected": {
+              "functionName": "search_flights",
+              "arguments": {
+                "origin_iata": "JFK",
+                "destination_iata": "SFO",
+                "departure_date": "2026-11-25"
+              },
+              "mockOutput": {
+                "flights": [
+                  {
+                    "flight_number": "UA-889",
+                    "origin_iata": "JFK",
+                    "destination_iata": "SFO",
+                    "departure_time_iso": "2026-11-25T17:15:00-05:00",
+                    "fare_usd": 435,
+                    "cabin_class": "economy"
+                  }
+                ]
+              }
+            },
+            "actual": null,
+            "outcome": "fail"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_user_preferences",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [],
+            "text": "I'd be happy to help you search for flights! However, I notice a couple of issues:\n\n1. **Date concern**: Today's date is 2026-12-06, but you've requested flights for 2026-11-25, which is in the past. Did you mean **2026-12-25** (Christmas) or another future date?\n\n2. **Destination airport**: I checked your preferences but didn't find a saved home airport. Could you please provide the 3-letter IATA airport code for your usual location (for example: LAX for Los Angeles, ORD for Chicago, BOS for Boston, etc.)?\n\nOnce you provide these details, I can search for available flights from JFK for you!"
+          }
+        ]
+      },
+      {
+        "testName": "Chain: Add Official Replacement Power Adapter to Cart (get_product_specs -> update_cart_items)",
+        "category": "multi_step_chaining",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "update_cart_items",
+            "args": {
+              "items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1
+                }
+              ]
+            },
+            "result": {
+              "cart_id": "CART-1",
+              "line_items": [
+                {
+                  "sku_code": "SKU-PWR-65W",
+                  "quantity": 1,
+                  "subtotal_usd": 49
+                }
+              ],
+              "cart_total_usd": 49
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "update_cart_items",
+              "arguments": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "mockOutput": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "actual": {
+              "functionName": "update_cart_items",
+              "args": {
+                "items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1
+                  }
+                ]
+              },
+              "result": {
+                "cart_id": "CART-1",
+                "line_items": [
+                  {
+                    "sku_code": "SKU-PWR-65W",
+                    "quantity": 1,
+                    "subtotal_usd": 49
+                  }
+                ],
+                "cart_total_usd": 49
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ],
+            "text": "I'll help you add the replacement power adapter for PROD-10 to your cart. Let me first get the product specifications to find the adapter SKU."
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "update_cart_items",
+                "args": {
+                  "items": [
+                    {
+                      "sku_code": "SKU-PWR-65W",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            ],
+            "text": "Perfect! I found that the replacement power adapter for PROD-10 has the SKU code **SKU-PWR-65W**. Now I'll add 1 unit to your cart."
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Done! I've successfully added 1 unit of the official replacement power adapter (SKU-PWR-65W) for product PROD-10 to your cart. \n\n**Cart Summary:**\n- Item: 65W Power Adapter\n- Quantity: 1\n- Price: $49.00\n- **Cart Total: $49.00**"
+          }
+        ]
+      },
+      {
+        "testName": "Multi-Turn: Catalog Search Followed by Replacement Adapter Stock Check (get_product_specs -> check_warehouse_stock)",
+        "category": "multi_turn_conversation",
+        "runIndex": 3,
+        "passed": true,
+        "stepsPassed": 2,
+        "stepsTotal": 2,
+        "executedCalls": [
+          {
+            "functionName": "get_product_specs",
+            "args": {
+              "product_id": "PROD-10"
+            },
+            "result": {
+              "product_id": "PROD-10",
+              "model_number": "UW-3400-PRO",
+              "warranty_months": 24,
+              "power_watts": 65,
+              "dimensions_cm": "81x36x12",
+              "replacement_adapter_sku": "SKU-PWR-65W",
+              "variants": [
+                {
+                  "sku_code": "SKU-MON-34B",
+                  "color": "Matte Black",
+                  "capacity": "34-inch",
+                  "unit_price_usd": 450
+                }
+              ]
+            }
+          },
+          {
+            "functionName": "check_warehouse_stock",
+            "args": {
+              "sku_code": "SKU-PWR-65W",
+              "postal_code": "94105"
+            },
+            "result": {
+              "sku_code": "SKU-PWR-65W",
+              "in_stock": true,
+              "available_units": 12,
+              "warehouse_bin_id": "BIN-SFO-P04",
+              "earliest_pickup_window": "Today 14:00-18:00"
+            }
+          }
+        ],
+        "trajectoryResults": [
+          {
+            "expected": {
+              "functionName": "get_product_specs",
+              "arguments": {
+                "product_id": "PROD-10"
+              },
+              "mockOutput": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "actual": {
+              "functionName": "get_product_specs",
+              "args": {
+                "product_id": "PROD-10"
+              },
+              "result": {
+                "product_id": "PROD-10",
+                "model_number": "UW-3400-PRO",
+                "warranty_months": 24,
+                "power_watts": 65,
+                "dimensions_cm": "81x36x12",
+                "replacement_adapter_sku": "SKU-PWR-65W",
+                "variants": [
+                  {
+                    "sku_code": "SKU-MON-34B",
+                    "color": "Matte Black",
+                    "capacity": "34-inch",
+                    "unit_price_usd": 450
+                  }
+                ]
+              }
+            },
+            "outcome": "pass"
+          },
+          {
+            "expected": {
+              "functionName": "check_warehouse_stock",
+              "arguments": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "mockOutput": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "actual": {
+              "functionName": "check_warehouse_stock",
+              "args": {
+                "sku_code": "SKU-PWR-65W",
+                "postal_code": "94105"
+              },
+              "result": {
+                "sku_code": "SKU-PWR-65W",
+                "in_stock": true,
+                "available_units": 12,
+                "warehouse_bin_id": "BIN-SFO-P04",
+                "earliest_pickup_window": "Today 14:00-18:00"
+              }
+            },
+            "outcome": "pass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "toolCalls": [
+              {
+                "functionName": "get_product_specs",
+                "args": {
+                  "product_id": "PROD-10"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 2,
+            "toolCalls": [
+              {
+                "functionName": "check_warehouse_stock",
+                "args": {
+                  "sku_code": "SKU-PWR-65W",
+                  "postal_code": "94105"
+                }
+              }
+            ]
+          },
+          {
+            "stepNumber": 3,
+            "toolCalls": [],
+            "text": "Good news! The official replacement 65W power adapter (SKU-PWR-65W) for the ProView 34 Ultrawide is **in stock** near postal code 94105:\n\n- **Available units:** 12\n- **Warehouse location:** BIN-SFO-P04 (San Francisco area)\n- **Earliest pickup window:** Today 14:00-18:00 (2:00 PM - 6:00 PM)\n\nWould you like me to help you reserve this adapter for local pickup?"
+          }
+        ]
+      }
+    ],
+    "provider": "claude",
+    "outputSchemaMode": "description"
+  }
+}
